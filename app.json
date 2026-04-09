@@ -1,12 +1,11 @@
 {
   "expo": {
-    "name": "projeto_tela",
-    "slug": "projeto_tela",
+    "name": "Navegacao-tela",
+    "slug": "Navegacao-tela",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -17,13 +16,15 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#E6F4FE"
       },
-      "edgeToEdgeEnabled": true
+      "package": "com.anonymous.Navegacaotela"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-sqlite"
+    ]
   }
 }
