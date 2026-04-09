@@ -14,7 +14,7 @@ const Stack = createStackNavigator();
 
 export default function App() {
 
-  // Função simples de Logout
+ 
   const realizarLogout = async (navigation) => {
     Alert.alert("Sair", "Deseja realmente sair do app?", [
       { text: "Cancelar", style: "cancel" },
