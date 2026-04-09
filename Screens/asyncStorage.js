@@ -9,7 +9,7 @@ export default function AsyncStorageTela() {
     const [senha, setSenha] = useState('')
     const [nomeSalvo, setNomeSalvo] = useState('')
 
-    //SALVAR NOSSO OBJETO 
+    
     const salvarPessoa = async () => {
         const pessoa ={
             nome : nome,
@@ -26,7 +26,7 @@ export default function AsyncStorageTela() {
             console.log(e);
         }
     }
-    // busca a pessoa salva
+    
     const buscarPessoa = async () => {
         try {
             const value = await AsyncStorage.getItem('@pessoa');
