@@ -2,8 +2,9 @@ import 'react-native-gesture-handler';
 import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import { TouchableOpacity } from 'react-native';
+import { TouchableOpacity, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons'; 
+import AsyncStorage from '@react-native-async-storage/async-storage'; 
 
 import Login from './Screens/Login';
 import HomeScreen from './Screens/HomeScreen';
@@ -12,6 +13,21 @@ import Details from './Screens/Details';
 const Stack = createStackNavigator();
 
 export default function App() {
+
+  // Função simples de Logout
+  const realizarLogout = async (navigation) => {
+    Alert.alert("Sair", "Deseja realmente sair do app?", [
+      { text: "Cancelar", style: "cancel" },
+      { 
+        text: "Sair", 
+        onPress: async () => {
+          await AsyncStorage.removeItem('@pessoa'); 
+          navigation.replace('Login'); 
+        } 
+      }
+    ]);
+  };
+
   return (
     <NavigationContainer>
       <Stack.Navigator 
@@ -40,11 +56,19 @@ export default function App() {
         <Stack.Screen 
           name="Home" 
           component={HomeScreen} 
-          options={{ 
+          options={({ navigation }) => ({ 
             title: 'Início',
+            headerLeft: null, 
             
-            headerLeft: null 
-          }} 
+            headerRight: () => (
+              <TouchableOpacity 
+                style={{ marginRight: 15 }} 
+                onPress={() => realizarLogout(navigation)}
+              >
+                <Ionicons name="log-out-outline" size={24} color="red" />
+              </TouchableOpacity>
+            ),
+          })} 
         />
         
         <Stack.Screen 
